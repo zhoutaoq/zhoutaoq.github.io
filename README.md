@@ -55,13 +55,13 @@ docker rm zhoutaoq-site
 
 | URL | What it is | Where |
 | --- | --- | --- |
-| `/` | 13-second intro film; it freezes on the last frame (no redirect), the top-right `Enter the site →` pill goes to `/en/` (static page, no Jekyll layout) | `index.html` |
-| `/en/` | English landing page | `_pages/about.html` |
+| `/` | English landing page (original home) | `_pages/about.html` |
+| `/en/` | Redirects to `/` (old link kept working) | `_pages/about.html` |
 | `/cn/` | Chinese landing page | `_pages/cn.html` |
-| `/?embed=1` | Same film, hidden `Enter the site` pill, used inside the modal iframe | `index.html` |
+| `/video/` | 13-second intro film, standalone static page, no UI entry | `video/index.html` |
 
-- The `Intro` button in the masthead replays the film in a modal (`_includes/intro-modal.html`, iframe lazily points at `/?embed=1`).
-- Edit the film in `index.html`; landing-page copy lives in `_data/profile.yml`.
+- The film has no button or link pointing to it; visit `/video/` directly.
+- Edit the film in `video/index.html`; landing-page copy lives in `_data/profile.yml`.
 - Light/dark follows the browser (`prefers-color-scheme`) by default; the toggle cycles auto → dark → light and stores the override in `localStorage.theme`.
 
 ## License

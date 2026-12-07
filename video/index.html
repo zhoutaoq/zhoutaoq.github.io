@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>zhoutaoq · Software Developer in Shanghai</title>
-<meta name="description" content="zhoutaoq — software developer in Shanghai. Full-stack, mostly server-side, with AI coding, told in a 13-second intro.">
-<link rel="canonical" href="https://zhoutaoq.github.io/">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<title>zhoutaoq · Intro</title>
+<meta name="description" content="zhoutaoq — a 13-second intro film.">
+<link rel="canonical" href="https://zhoutaoq.github.io/video/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
 <meta name="theme-color" content="#14120e">
+<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="zhoutaoq · Software Developer in Shanghai">
-<meta property="og:description" content="Full-stack, mostly server-side, with AI coding, told in a 13-second intro.">
-<meta property="og:url" content="https://zhoutaoq.github.io/">
+<meta property="og:title" content="zhoutaoq · Intro">
+<meta property="og:description" content="A 13-second intro film.">
+<meta property="og:url" content="https://zhoutaoq.github.io/video/">
 <script>
   /* 亮暗色跟浏览器设置同步：无本地偏好时跟随 prefers-color-scheme */
   (function () {
@@ -80,30 +81,18 @@ h2{font-size:3.8cqw;margin:0 0 2.4cqw;font-weight:700;letter-spacing:-.01em;line
 .sg{min-width:0}.tr{height:3px;background:rgba(27,26,23,.14);border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:var(--ac);border-radius:99px}
 .sg span{display:none}
 #tm{min-width:3.2cqw;text-align:right;font-variant-numeric:tabular-nums}
-/* 常驻进站入口：水平居中贴底，播放时低调、片尾点亮 */
-.enterbar{position:absolute;left:0;right:0;bottom:4.6cqw;z-index:7;display:flex;justify-content:center;pointer-events:none}
-.enter{pointer-events:none;display:inline-flex;align-items:center;gap:.55cqw;padding:.72cqw 1.55cqw;border:1px solid rgba(31,107,87,.34);border-radius:99px;background:rgba(255,253,248,.76);color:#1b1a17;font-size:1.05cqw;font-weight:600;letter-spacing:.01em;text-decoration:none;opacity:0;transform:translateY(10px);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .45s cubic-bezier(.22,.7,.25,1),transform .45s cubic-bezier(.22,.7,.25,1),color .22s,background .22s,border-color .22s,box-shadow .3s}
-.enter b{font-weight:700;transition:transform .22s}
-.enter:hover{color:#fffdf8;border-color:var(--ac);background:var(--ac);box-shadow:0 8px 26px rgba(27,26,23,.24)}
-.enter:hover b{transform:translateX(3px)}
-body.embed .enterbar{display:none}
-#st.ended .enter{pointer-events:auto;opacity:1;transform:none;color:#fffdf8;background:var(--ac);border-color:var(--ac);box-shadow:0 10px 34px rgba(31,107,87,.3)}
 #st.ended #ctl{opacity:1}
-/* 小屏上 cqw 已经太小，控制条与入口改用固定字号，保证点得到 */
+/* 小屏上 cqw 已经太小，控制条改用固定字号 */
 @media (max-width:700px){
 #ctl{padding:16px 0 9px;gap:5px;font-size:9px}
 #pg{width:58vw;max-width:210px;gap:3px}
 #tm{min-width:32px;font-size:9px}
 .tr{height:3px}
-.enterbar{bottom:42px}
-.enter{padding:7px 15px;font-size:12px;gap:5px}
 }
 .ns{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:var(--s0);color:var(--sf);font-size:16px;text-align:center}
-.ns a{color:var(--ac)}
 </style></head><body>
-<noscript><div class="ns">This intro needs JavaScript. <a href="en/">Enter the site →</a></div></noscript>
+<noscript><div class="ns">This intro needs JavaScript.</div></noscript>
 <div id="st">
-<div class="enterbar"><a class="enter" id="enter" href="en/">Enter the site <b>→</b></a></div>
 <canvas id="cv"></canvas>
 <section class="sc">
  <div class="hi a" style="--d:.2s">Software Developer in Shanghai, China</div>
@@ -153,18 +142,14 @@ rs();addEventListener('resize',rs);
 // timeline (click / drag to seek)
 pg.innerHTML=S.map((s,i)=>`<div class="sg" style="flex:${s[1]-s[0]}"><div class="tr"><div class="fill"></div></div><span>${L[i]}</span></div>`).join('');
 const fills=[...pg.querySelectorAll('.fill')];
-/* 作为弹窗里的 iframe 播放时，隐藏右上角进站入口 */
-const EMBED=/[?&]embed=1\b/.test(location.search)||window.self!==window.top;
-if(EMBED)document.body.classList.add('embed');
 let t=0,last=performance.now(),playing=true,cur=-1,drag=false,done=false;
 const idx=()=>{const i=S.findIndex(s=>t>=s[0]&&t<s[1]);return i<0?0:i};
 function show(i){if(i===cur)return;if(cur>=0){const o=sc[cur];o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),600)}cur=i;sc[i].classList.add('on')}
 function seek(x){t=Math.max(0,Math.min(T-.01,x));const i=idx();st.classList.add('nt');sc.forEach(e=>e.classList.remove('on','out'));void st.offsetWidth;cur=i;sc[i].classList.add('on');void st.offsetWidth;
  sc[i].getAnimations({subtree:true}).forEach(a=>{try{a.currentTime=(t-S[i][0])*1000}catch(e){}});requestAnimationFrame(()=>st.classList.remove('nt'))}
 function reset(){done=false;st.classList.remove('ended');sc.forEach(e=>e.classList.remove('on','out'));void st.offsetWidth;cur=-1;t=0;playing=true;st.classList.remove('paused');document.querySelectorAll('svg').forEach(s=>s.unpauseAnimations())}
-/* 放完就停在最后一帧，不跳站；控制条和进站入口常显 */
-function finish(){if(done)return;done=true;t=T-.01;playing=false;st.classList.add('ended');
- if(EMBED)try{parent.postMessage({type:'intro:done'},'*')}catch(e){}}
+/* 放完就停在最后一帧，控制条常显 */
+function finish(){if(done)return;done=true;t=T-.01;playing=false;st.classList.add('ended')}
 function tick(now){const dt=Math.min((now-last)/1000,.1);last=now;
  if(playing&&!drag){t+=dt;if(t>=T)finish()}
  show(idx());
@@ -177,7 +162,6 @@ pg.onpointermove=e=>{if(drag)seek(at(e))};
 pg.onpointerup=pg.onpointercancel=()=>{drag=false};
 st.onclick=tog;
 document.getElementById('ctl').onclick=e=>e.stopPropagation();
-document.getElementById('enter').onclick=e=>e.stopPropagation();
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tog()}else if(e.code==='ArrowRight')seek(t+2);else if(e.code==='ArrowLeft')seek(t-2)});
 requestAnimationFrame(tick);
 </script></body></html>

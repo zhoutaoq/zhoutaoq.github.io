@@ -84,74 +84,6 @@
     });
   }
 
-  /* 介绍动画弹窗 ---------------------------------------------------------- */
-
-  function initIntroModal() {
-    var modal = $('[data-intro-modal]') || $('#intro-modal');
-    var openers = $$('[data-intro-open]');
-    if (!modal || !openers.length) return;
-
-    var frame = $('[data-intro-frame]', modal);
-    var closeBtn = $('[data-intro-close]', modal);
-    var lastFocus = null;
-    var closeTimer = null;
-    var panel = $('.intro-modal__panel', modal);
-
-    /* 弹窗按视口算尺寸：宽度占 70%，同时不超过视口高度的 80%（头部约 44px） */
-    function fitPanel() {
-      if (!panel) return;
-      var vw = window.innerWidth;
-      var vh = window.innerHeight;
-      var width = vw < 760 ? vw * 0.94 : Math.min(vw * 0.7, (vh * 0.8 - 44) * 16 / 9);
-      width = Math.min(width, 1600);
-      panel.style.width = Math.round(width) + 'px';
-    }
-
-    function open(e) {
-      if (e) e.preventDefault();
-      window.clearTimeout(closeTimer);
-      fitPanel();
-      if (frame) {
-        // 带上时间戳，保证每次打开都拿到最新的片子（也顺带绕开 HTML 的 10 分钟缓存）
-        var base = frame.getAttribute('data-src');
-        frame.setAttribute('src', base + (base.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now());
-      }
-      lastFocus = document.activeElement;
-      modal.hidden = false;
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('intro-open');
-      window.requestAnimationFrame(function () {
-        modal.classList.add('is-open');
-      });
-      if (closeBtn) closeBtn.focus();
-    }
-
-    function close() {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('intro-open');
-      closeTimer = window.setTimeout(function () {
-        modal.hidden = true;
-        if (frame) frame.setAttribute('src', 'about:blank');
-      }, 220);
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-
-    window.addEventListener('resize', function () {
-      if (!modal.hidden) fitPanel();
-    }, { passive: true });
-
-    openers.forEach(function (el) {
-      el.addEventListener('click', open);
-    });
-    $$('[data-intro-close]', modal).forEach(function (el) {
-      el.addEventListener('click', close);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (!modal.hidden && e.key === 'Escape') close();
-    });
-  }
-
   /* 从 token 里取主色，暗色下粒子也要跟着变亮 */
   function readBrand() {
     var value = window.getComputedStyle(document.documentElement).getPropertyValue('--brand').trim();
@@ -590,7 +522,6 @@
   function boot() {
     initMasthead();
     initTheme();
-    initIntroModal();
     initReveal();
     initTyped();
     initParticles();
